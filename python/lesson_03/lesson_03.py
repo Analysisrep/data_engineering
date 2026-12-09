@@ -5,7 +5,7 @@ temperature = 15
 if temperature > 20:
     print("Ciepło")
 else:
-    print("Zinno")
+    print("Zimno")
 
 # [ ] Zadanie 2 – if/elif/else
 
@@ -18,7 +18,7 @@ elif score >= 70:
 elif score >= 50:
     print("Pass")
 else:
-    print("False")
+    print("Fail")
 
 # [ ] Zadanie 3 – zagnieżdżone if
 
@@ -41,6 +41,7 @@ else:
 
 age = 25
 status = "Adult" if age >= 18 else "Minor"
+print(status)
 
 # [ ] Zadanie 5 – Data Engineering
 
@@ -50,12 +51,11 @@ order_amount = 250
 order_status = "completed"
 customer_active = True
 
-if (customer_active and order_amount > 0 and ("completed" in order_status)):
-    print("Order Accepted")
+if not customer_active:
+    print("Rejected: inactive customer")
+elif order_amount <= 0:
+    print("Rejected: invalid amount")
+elif order_status != "completed":
+    print("Rejected: invalid status")
 else:
-    if not customer_active:
-        print("Rejected: inative customer")
-    if order_amount <= 0:
-        print("Rejected: invalid amount")
-    if "completed" not in order_status:
-        "Rejected: invalid status"
+    print("Order accepted")
